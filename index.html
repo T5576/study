@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>税理士 学習管理</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>study tax</title>
 <style>
 :root{--bg:#f7f8f9;--card:#fff;--tx:#2c353b;--sub:#7d8890;--ac:#62a095;--acl:#eaf4f1;--chip:#f1f3f4;--bd:#e7eaec;--bad:#d9877d;--mid:#e0b660;--ok:#6fae9f;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -9,12 +9,12 @@ box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:en
 :root[data-theme="dark"]{--bg:#14181b;--card:#1e2327;--tx:#e8ecee;--sub:#9aa5ac;--ac:#5fb8a8;--acl:#25403b;--chip:#2a3136;--bd:#323a40;--bad:#e8776a;--mid:#e6b04a;--ok:#5fb8a8}
 html{scroll-padding-top:env(safe-area-inset-top,0px);color-scheme:light dark}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:13.5px/1.45 -apple-system,"Hiragino Sans","Noto Sans JP",sans-serif}
-nav button{min-width:0}main{max-width:640px;margin:0 auto;padding:10px 10px 80px}
+main{max-width:640px;margin:0;padding:10px 10px 30px 62px}
 .card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:11px;margin-bottom:8px}
 h2{font-size:15px;margin:0 0 4px}h3{font-size:13.5px;margin:0 0 5px}
 .sub{color:var(--sub);font-size:10.5px}
 .seg{display:flex;background:var(--chip);border-radius:10px;padding:3px;gap:3px;margin-bottom:8px}
-.seg button{flex:1;white-space:nowrap;border:0;background:none;color:var(--sub);font:inherit;font-size:11.5px;font-weight:600;padding:4px 1px;border-radius:8px}
+.seg button{flex:1;white-space:nowrap;border:0;background:none;color:var(--sub);font:inherit;font-size:11.5px;font-weight:600;padding:4px 7px;border-radius:8px;flex:1 0 auto}
 .seg button.on{background:var(--card);color:var(--ac);box-shadow:0 0 0 1.5px var(--ac) inset}
 .row{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:6px 0;border-top:1px solid var(--bd)}
 .row:first-of-type{border-top:0}
@@ -25,9 +25,9 @@ h2{font-size:15px;margin:0 0 4px}h3{font-size:13.5px;margin:0 0 5px}
 input,select,textarea{width:100%;font:inherit;color:var(--tx);background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:5px 8px;border-radius:9px}
 label{display:block;font-size:10.5px;font-weight:700;margin:7px 0 3px;color:var(--sub)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom,0px));width:min(94vw,620px);background:var(--card);border:1px solid var(--bd);border-radius:20px;display:flex;padding:3px;box-shadow:0 6px 24px #0003}
-nav button{flex:1;border:0;background:none;color:var(--sub);font:inherit;font-size:9px;font-weight:700;padding:3px 0;border-radius:15px;display:flex;flex-direction:column;align-items:center;gap:2px}
-nav button i{font-style:normal;font-size:12px}nav button.on{background:var(--acl);color:var(--ac)}
+
+
+
 .bar{display:flex;height:10px;border-radius:6px;overflow:hidden;background:var(--chip)}
 .tag{font-size:11px;padding:2px 8px;border-radius:9px;background:var(--chip);color:var(--sub)}
 .o{color:var(--ok)}.t{color:var(--mid)}.x{color:var(--bad)}
@@ -40,6 +40,12 @@ details summary{cursor:pointer;padding:6px 0}
 .day i{font-style:normal;font-size:9px;color:var(--ac)}.day.on{box-shadow:0 0 0 1.5px var(--ac) inset;background:var(--acl)}.day.td span{font-weight:800;color:var(--ac)}
 .sm{width:auto!important;display:inline-block}.dot{display:inline-block;width:8px;height:8px;border-radius:4px;margin-right:4px}
 details.card summary,details>summary{list-style:revert}
+nav{overflow-y:auto;position:fixed;left:0;top:0;bottom:0;width:52px;background:var(--card);border-right:1px solid var(--bd);display:flex;flex-direction:column;gap:4px;padding:calc(10px + env(safe-area-inset-top,0px)) 4px 10px;z-index:30}
+nav button{border:0;background:none;color:var(--sub);font:inherit;font-size:9px;font-weight:700;padding:8px 0;border-radius:12px;display:flex;flex-direction:column;align-items:center;gap:2px}nav button i{font-style:normal;font-size:16px}nav button.on{background:var(--acl);color:var(--ac)}
+input[type=date],input[type=time]{width:auto;max-width:100%}input[inputmode=decimal],input[inputmode=numeric]{width:84px}
+.seg{overflow-x:auto}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:40}.sheet{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:min(100%,640px);max-height:84vh;overflow:auto;background:var(--card);border-radius:18px 18px 0 0;padding:14px 14px calc(16px + env(safe-area-inset-bottom,0px));z-index:41;box-shadow:0 -6px 24px #0003}
+input,select,textarea{font-size:16px}.seg{position:relative}
 </style></head><body>
 <main id="app"></main>
 <nav id="nav"></nav>
@@ -50,14 +56,14 @@ const SEED2=[["2-2","k",1,"製造原価報告書のひな型","A",3],["2-2","k",
 const seedItems2=()=>SEED2.map(r=>r[0]==='past'?{id:'qpast'+r[2],subj:'財務諸表論',kind:'計算',topic:r[3],text:'過去試験問題集',no:'',page:'',goal:String(r[5]),rank:''}:{id:'q'+r[0]+r[1]+r[2],subj:'財務諸表論',kind:'計算',topic:r[3],text:'計算問題集'+r[0]+' '+SN2[r[1]],no:r[1]==='g'?'':String(r[2]),page:'',goal:String(r[5]),rank:r[4]});
 const seedMini=()=>[1,2,3,4,5,6,7,8,9].map(n=>({id:'pmini'+n,subj:'簿記論',kind:'答練',topic:'第'+n+'回',text:'ミニテスト',no:'',page:'',goal:'',rank:''}));
 
-const SUBJ=['簿記論','財務諸表論','法人税法','消費税法','相続税法'],TABS=[['home','●','ホーム'],['mat','▤','教材'],['lec','◆','講義'],['stats','▥','分析'],['time','⏱','記録']];
-const KINDS=['理論','事例','計算','答練','確認テスト'],DEFC=['転記ミス','月割忘れ','集計漏れ','理解不足','誤読','計算ミス','借方・貸方の逆','端数・単位ミス','期首・期末の取り違え','暗記不足','時間不足','集中切れ'];
-const MOOD=['😆','☺️','😐','😓','😰'],SC=['#7fb5a6','#8aa9d6','#e0b660','#d9877d','#b39ddb'],DAY=864e5,WEAK=.6,GOOD=.8;
+const SUBJ=['簿記論','財務諸表論','所得税法','法人税法','相続税法','消費税法','酒税法','国税徴収法','住民税','事業税','固定資産税'],TABS=[['home','●','ホーム'],['mat','▤','教材'],['lec','◆','講義'],['stats','▥','分析'],['time','⏱','時間'],['ens','✎','答練'],['past','▣','過去問'],['mock','★','模試'],['cause','✕','ミス原因'],['topic','#','論点'],['bkx','↑','書き出し'],['bki','↓','読み込み']];
+const KINDS=['理論','事例','計算','答練','確認テスト','過去問'],DEFC=['転記ミス','月割忘れ','集計漏れ','理解不足','誤読','計算ミス','借方・貸方の逆','端数・単位ミス','期首・期末の取り違え','暗記不足','時間不足','集中切れ'];
+const MOOD=['😆','☺️','😐','😓','😰'],SC=['#7fb5a6','#8aa9d6','#e0b660','#d9877d','#b39ddb','#9cc79a','#d6a3c4','#8ec5d6','#c9b48a','#a3a8d6','#c3c98a'],DAY=864e5,WEAK=.6,GOOD=.8;
 const p2=n=>String(n).padStart(2,'0'),dstr=t=>{const d=new Date(t);return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate())},uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let S;try{S=JSON.parse(localStorage.getItem('stu3')||'null')}catch(e){S=null}
 const save=()=>{try{localStorage.setItem('stu3',JSON.stringify(S))}catch(e){}};
-const fresh=()=>({subj:'簿記論',items:seedItems().concat(seedItems2(),seedMini()),logs:[],lecs:[]});
+const fresh=()=>({subj:'簿記論',items:seedItems().concat(seedItems2()),logs:[],lecs:[]});
 function migrate(){const M={},P={};S.mats=[];
  (S.items||[]).forEach(i=>{const k=i.subj+'|'+i.text;let m=M[k];if(!m){m=M[k]={id:uid(),subj:i.subj,name:i.text||'教材',kind:i.kind||'計算',probs:[]};S.mats.push(m)}
   const c=i.topic.includes('：')?i.topic.split('：')[0]:'';
@@ -65,9 +71,10 @@ function migrate(){const M={},P={};S.mats=[];
  (S.logs||[]).forEach(l=>{const p=P[l.itemId];if(p&&l.score!=null)p.tries.push({id:uid(),date:dstr(l.ts),score:String(l.score),max:String(l.max),min:l.minutes||'',fails:l.fails||(l.fail&&l.fail!=='なし / 選ばない'?[l.fail]:[]),tp:[]})});
  S.lecs=(S.lecs||[]).map(x=>({id:String(x.id),subj:x.subj,title:x.title||'講義',done:!!x.att,date:x.date||'',tp:[],mood:0}));
  delete S.items;delete S.logs;S.v=4}
-function boot(){S.exam=S.exam||'2027-08-03';S.causes=S.causes||DEFC.slice();S.times=S.times||[];S.mocks=S.mocks||[];S.exams=S.exams||{};SUBJ.forEach(x=>{if(S.exams[x]===undefined)S.exams[x]=S.exam});
+function boot(){S.exam=S.exam||'2027-08-03';S.causes=S.causes||DEFC.slice();S.times=S.times||[];S.mocks=S.mocks||[];if(!SUBJ.includes(S.subj))S.subj='簿記論';S.prev=S.prev||{};S.goals=S.goals||{};S.mocks.forEach(x=>{const mx=+x.max||100;if(mx!==100){x.score=String(Math.round(+x.score/mx*100));if(x.avg!==''&&x.avg!=null)x.avg=String(Math.round(+x.avg/mx*100));x.max='100'}x.avg=x.avg==null?'':x.avg;if(x.top==null)x.top=(+x.rank&&+x.total)?String(Math.max(1,Math.round(x.rank/x.total*100))):'';x.wt=x.wt||[]});const ini=!S.exams;S.exams=S.exams||{};SUBJ.forEach(x=>{if(S.exams[x]===undefined)S.exams[x]=ini&&(x==='簿記論'||x==='財務諸表論')?S.exam:''});
  S.topics=S.topics||{'簿記論':[...new Set(SEED.map(r=>r[3]).filter(Boolean))],'財務諸表論':['製造業会計','研究開発費','棚卸資産','固定資産・減損','企業結合','連結会計','分配可能額','株式交換・移転','税効果会計','リース会計','退職給付','資産除去債務','新株予約権','株主資本等変動計算書','キャッシュ・フロー計算書','外貨建会計','金融商品・有価証券']};
- SUBJ.forEach(s=>S.topics[s]=S.topics[s]||[]);if(!S.v)migrate();S.mats.forEach(m=>m.probs.forEach(p=>{p.tp=p.tp||[];p.tries.forEach(t=>{t.wt=t.wt||[];t.tp=t.tp||[];t.fails=t.fails||[]})}));save()}
+ SUBJ.forEach(s=>S.topics[s]=S.topics[s]||[]);if(!S.v)migrate();
+if(!S.v6){S.mats=S.mats.filter(m=>!(m.name==='ミニテスト'&&m.kind==='答練'));S.mats.forEach(m=>{if(m.name==='過去試験問題集')m.kind='過去問';const r=/^(.*\S)\s+(仕訳編|個別編|総合編|確認問題編)$/.exec(m.name);if(r&&!m.parent){m.parent=r[1];m.name=r[2]}});S.v6=1}S.mats.forEach(m=>m.probs.forEach(p=>{p.tp=p.tp||[];p.tries.forEach(t=>{t.wt=t.wt||[];t.tp=t.tp||[];t.fails=t.fails||[]})}));save()}
 S=S||fresh();boot();
 const OPEN=new Set(),T0=dstr(Date.now());let tab='home',cy=new Date().getFullYear(),cm=new Date().getMonth(),sd=T0,rv='m';
 const op=k=>OPEN.has(k)?'open':'',mats=()=>S.mats.filter(m=>m.subj===S.subj),tps=()=>S.topics[S.subj];
@@ -77,10 +84,17 @@ const allT=()=>mats().flatMap(m=>m.probs.flatMap(p=>p.tries.map(t=>({t,p,m}))));
 const findTry=id=>{for(const m of S.mats)for(const p of m.probs){const t=p.tries.find(t=>t.id===id);if(t)return{t,p,m}}};
 const findProb=id=>{for(const m of S.mats){const p=m.probs.find(p=>p.id===id);if(p)return{p,m}}};
 const tmin=e=>{const f=x=>+x.slice(0,2)*60+ +x.slice(3);const d=f(e.end)-f(e.start);return d<0?d+1440:d};
+const shiftY=(d,y)=>{const[a,b,c]=d.split('-').map(Number);return dstr(new Date(a+y,b-1,c))},nextD=d=>{const[a,b,c]=d.split('-').map(Number);return dstr(new Date(a,b-1,c+1))};
+const period=(sj,k)=>{const e=S.exams[sj];if(!e)return null;const end=k?shiftY(e,-k):e,pv=S.prev[sj];return{start:k===0&&pv?nextD(pv):nextD(shiftY(end,-1)),end}};
+const getGoal=(sj,ym)=>{const ks=Object.keys(S.goals).filter(k=>k.endsWith('|'+sj)&&k.split('|')[0]<=ym).sort();return ks.length?S.goals[ks[ks.length-1]]:''};
+const curPeriod=()=>period(S.subj,0)||{start:nextD(shiftY(T0,-1)),end:T0};
 const hm=m=>Math.floor(m/60)+':'+p2(m%60),hj=m=>Math.floor(m/60)+'時間'+p2(m%60)+'分';
-let editEx=false;
+let sh=null,yk=0,editEx=false,bkMsg='',bkTxt='',pend=null,DL=null;
+try{if(typeof claude!=='undefined')claude.use('downloads').then(d=>{DL=d}).catch(()=>{})}catch(e){}
+const sm=o=>`教材${o.mats.length}・問題${o.mats.reduce((a,m)=>a+m.probs.length,0)}・記録${o.mats.reduce((a,m)=>a+m.probs.reduce((b,p)=>b+p.tries.length,0),0)}回・講義${(o.lecs||[]).length}・学習時間${(o.times||[]).length}件・模試${(o.mocks||[]).length}件`;
+const parseBk=t=>{try{const o=JSON.parse(t);return o&&Array.isArray(o.mats)?o:null}catch(e){return null}};
 const cd=()=>{const e=S.exams[S.subj]||'',n=e?Math.ceil((new Date(e+'T00:00:00')-new Date(new Date().toDateString()))/DAY):null,d=e.split('-');return `<div class="card" style="background:var(--acl);border:0;text-align:center"><div class="sub">${S.subj}の試験まで</div><div style="font-size:${n>0?'52':'26'}px;font-weight:800;line-height:1.15;color:var(--ac)">${n==null?'試験日が未設定です':n>0?'あと <span style="font-size:1.2em">'+n+'</span> 日':n===0?'本日が試験日です':'試験日を過ぎました'}</div>
-<div class="sub" style="margin-top:4px">${e?d[0]+'年'+(+d[1])+'月'+(+d[2])+'日 ':''}${editEx?`<input id="ex" type="date" value="${e}" style="width:auto;display:inline-block"> <button class="btn" data-a="exok">完了</button>`:`<button class="btn" data-a="exedit">${e?'修正':'設定'}</button>`}</div></div>`};
+<div class="sub" style="margin-top:4px">${e?d[0]+'年'+(+d[1])+'月'+(+d[2])+'日 ':''}${editEx?`<div style="margin:6px 0"><label>今回の試験日</label><input id="ex" type="date" value="${e}"><label>前回の試験日（年間集計の開始に使います）</label><input id="exp" type="date" value="${S.prev[S.subj]||''}"></div><button class="btn" data-a="exok">完了</button>`:`<button class="btn" data-a="exedit">${e?'修正':'設定'}</button>`}</div></div>`};
 const chart=(labels,series,rev)=>{const W=320,H=130,l=26,r=8,t=10,b=22,n=labels.length,x=i=>n>1?l+(W-l-r)*i/(n-1):(W+l-r)/2,y=v=>t+(H-t-b)*(rev?v:100-v)/100;
 let g=[0,50,100].map(v=>`<line x1="${l}" x2="${W-r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--bd)"/><text x="${l-4}" y="${y(v)+3}" font-size="8" text-anchor="end" fill="var(--sub)">${v}</text>`).join('');
 g+=labels.map((s,i)=>`<text x="${x(i)}" y="${H-6}" font-size="8" text-anchor="middle" fill="var(--sub)">${s}</text>`).join('');
@@ -89,108 +103,153 @@ return `<svg viewBox="0 0 ${W} ${H}" style="width:100%">${g}</svg>`};
 const head=()=>`<div class="seg">${SUBJ.map(s=>`<button class="${s===S.subj?'on':''}" data-a="subj" data-v="${s}">${s}</button>`).join('')}</div>`;
 const chips=(k,id,attr,label,list,sel,f)=>`<details data-k="${k}:${id}" ${op(k+':'+id)}><summary class="sub">${label}：${sel.length?esc(sel.join('・')):'未選択'}</summary><div class="chips">${list.map(c=>`<label><input type="checkbox" ${attr}="${id}" data-f="${f}" value="${esc(c)}" ${sel.includes(c)?'checked':''}>${esc(c)}</label>`).join('')}</div></details>`;
 const ask=b=>{if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent='もう一度押す';return true}return false};
-const tryRow=(p,t,i)=>`<div style="background:var(--chip);border-radius:10px;padding:7px;margin:5px 0"><b>${i+1}回目</b><button class="btn" style="float:right;padding:0 7px" data-a="tdel" data-id="${t.id}">×</button>
-<label>解いた日</label><input type="date" data-t="${t.id}" data-f="date" value="${t.date}">
-<div class="two"><div><label>得点</label><input inputmode="decimal" data-t="${t.id}" data-f="score" value="${esc(t.score)}"></div><div><label>満点</label><input inputmode="decimal" data-t="${t.id}" data-f="max" value="${esc(t.max)}"></div></div>
-<div class="two"><div><label>所要時間（分）</label><input inputmode="numeric" data-t="${t.id}" data-f="min" value="${esc(t.min)}"></div><div><label>標準時間（分）</label><input disabled value="${esc(p.goal)}"></div></div>
-${chips('c',t.id,'data-t','ミス原因',S.causes,t.fails,'fails')}${chips('t',t.id,'data-t','出題論点',tps(),t.tp,'tp')}${chips('w',t.id,'data-t','間違えた論点',t.tp.length?t.tp:(p.tp.length?p.tp:tps()),t.wt,'wt')}</div>`;
-const probRow=p=>{const l=p.tries[p.tries.length-1];return `<details data-k="p:${p.id}" ${op('p:'+p.id)} style="border-top:1px solid var(--bd)"><summary style="padding:5px 0">${esc(p.name)} <span class="sub">${l?p.tries.length+'回'+(sc(l)!=null?' · 最新 '+pc(l)+'%':''):'未'}</span></summary>
-<div class="sub">標準時間 <input class="sm" style="width:70px" inputmode="numeric" data-p="${p.id}" data-f="goal" value="${esc(p.goal)}"> 分</div>${chips('pt',p.id,'data-p','この問題の論点',tps(),p.tp,'tp')}${p.tries.map((t,i)=>tryRow(p,t,i)).join('')}
-<div style="display:flex;gap:6px;margin:4px 0"><button class="btn" data-a="tadd" data-id="${p.id}">＋ ${p.tries.length+1}回目を記録</button><button class="btn" data-a="pdel" data-id="${p.id}">問題を削除</button></div></details>`};
-const matCard=m=>{const n=m.probs.filter(p=>p.tries.length).length;return `<details class="card" data-k="m:${m.id}" ${op('m:'+m.id)}><summary><b>${esc(m.name)}</b> <span class="tag">${m.kind}</span> <span class="sub">${n}/${m.probs.length}問</span></summary>${m.probs.map(probRow).join('')}
-<details style="margin-top:6px"><summary class="sub">＋ 問題（小項目）を追加</summary><input id="pn_${m.id}" placeholder="例：問題5 現金過不足"><input id="pg_${m.id}" inputmode="numeric" placeholder="標準時間（分・任意）" style="margin-top:5px"><div style="margin-top:6px"><button class="btn" data-a="padd" data-id="${m.id}">追加</button></div></details>
+const chp=(list,sel,at)=>list.map(c=>`<label><input type="checkbox" ${at} value="${esc(c)}" ${sel.includes(c)?'checked':''}>${esc(c)}</label>`).join('');
+const probRow=p=>{const l=p.tries.filter(t=>sc(t)!=null).pop();return `<div class="row" style="cursor:pointer" data-a="pop" data-id="${p.id}"><span>${esc(p.name)}</span><span class="sub">${p.tries.length?p.tries.length+'回 · 最新 '+(l?pc(l)+'点':'-'):'未'} ›</span></div>`};
+const R80=Array.from({length:80},(_,i)=>i+1);
+const R101=Array.from({length:101},(_,i)=>i),R100=R101.slice(1);
+const selN=(f,v,list,ph,suf)=>`<select data-e="${f}"><option value="">${ph}</option>${list.map(i=>`<option value="${i}" ${String(i)===String(v)?'selected':''}>${i}${suf||''}</option>`).join('')}</select>`;
+const btns=(save,del)=>`<div style="display:flex;gap:6px;margin-top:10px"><button class="btn pri" style="flex:1" data-a="${save}">保存</button><button class="btn" data-a="close">閉じる</button>${del||''}</div>`;
+const sheet=()=>{if(!sh)return '';let b;const er=sh.err?`<div class="x" style="margin-top:6px">${sh.err}</div>`:'';
+if(sh.m==='k'){const e=sh.ed;b=`<h3>模試の結果</h3><label>模試名</label><input data-e="name" value="${esc(e.name)}" placeholder="例：第2回 全国模試"><div class="two"><div><label>受験日</label><input type="date" data-e="date" value="${e.date}"></div><div><label>上位</label>${selN('top',e.top,R100,'選択','%')}</div></div><div class="two"><div><label>得点（100点満点）</label>${selN('score',e.score,R101,'選択','点')}</div><div><label>平均点</label>${selN('avg',e.avg,R101,'選択','点')}</div></div><label>間違えた論点</label><div class="chips">${chp(tps(),e.wt,'data-e="wt"')}</div>${er}${btns('ksave',sh.kid?`<button class="btn" data-a="kdel2" data-id="${sh.kid}">削除</button>`:'')}`}
+else if(sh.m==='l'){const e=sh.ed;b=`<h3>講義</h3><label>講義名</label><input data-e="title" value="${esc(e.title)}" placeholder="例：第5回 固定資産"><div class="two"><div><label>受講</label><select data-e="done"><option value="0" ${e.done==='0'?'selected':''}>未受講</option><option value="1" ${e.done==='1'?'selected':''}>受講済</option></select></div><div><label>受講日</label><input type="date" data-e="date" value="${e.date}"></div></div>
+<label>理解度</label><div style="display:flex;gap:6px">${MOOD.map((m,i)=>`<button class="btn" style="font-size:19px;padding:1px 8px;${e.mood===5-i?'background:var(--acl);box-shadow:0 0 0 1.5px var(--ac) inset':''}" data-a="mood2" data-v="${5-i}">${m}</button>`).join('')}</div><label>論点（複数選択可）</label><div class="chips">${chp(tps(),e.tp,'data-e="tp"')}</div>${er}${btns('lsave',sh.lid?`<button class="btn" data-a="ldel2" data-id="${sh.lid}">削除</button>`:'')}`}
+else if(sh.m==='ma'){const e=sh.ed,names=[...new Set(mats().filter(m=>m.kind!=='答練'&&m.kind!=='過去問').map(m=>m.parent||m.name))];b=`<h3>教材を追加</h3><label>大項目（教材名）</label><input data-e="parent" list="dlp" value="${esc(e.parent)}" placeholder="例：計算問題集1-1"><datalist id="dlp">${names.map(n=>`<option value="${esc(n)}">`).join('')}</datalist><label>中項目（任意）</label><input data-e="name" value="${esc(e.name)}" placeholder="例：仕訳編"><label>種類</label><select data-e="kind">${KINDS.filter(k=>k!=='答練'&&k!=='過去問').map(k=>`<option ${k===e.kind?'selected':''}>${k}</option>`).join('')}</select>${er}${btns('msave')}`}
+else if(sh.m==='ea'){const e=sh.ed,K=sh.kind,dl=`<datalist id="dls">${mats().filter(m=>m.kind===K).map(m=>`<option value="${esc(m.name)}">`).join('')}</datalist>`;
+b=K==='過去問'?`<h3>過去問を追加</h3><label>教材名</label><input data-e="series" list="dls" value="${esc(e.series)}">${dl}<div class="two"><div><label>回</label><select data-e="no"><option value="">選択</option>${R80.map(i=>`<option value="${i}" ${String(i)===String(e.no)?'selected':''}>第${i}回</option>`).join('')}</select></div><div><label>目標時間（分）</label><input data-e="goal" inputmode="numeric" value="${esc(e.goal)}"></div></div>${er}${btns('easave')}`:`<h3>答練を追加</h3><label>教材名（既存から選ぶか、新しく入力）</label><input data-e="series" list="dls" value="${esc(e.series)}" placeholder="例：第1回 直前答練">${dl}<label>答練名・回</label><input data-e="name" value="${esc(e.name)}" placeholder="例：第3回">${er}${btns('easave')}`}
+else{const r=findProb(sh.pid);if(!r)return '';const p=r.p;
+if(sh.m==='p')b=`<h3>${esc(p.name)}</h3><div class="sub">${esc(r.m.name)}</div>${r.m.kind==='過去問'?`<label>目標時間（分）</label><input data-p="${p.id}" data-f="goal" inputmode="numeric" value="${esc(p.goal)}">`:''}<label>この問題の論点</label><div class="chips">${chp(tps(),p.tp,`data-p="${p.id}" data-f="tp"`)}</div><label>記録</label>${p.tries.map((t,i)=>`<div class="row" style="cursor:pointer" data-a="tedit" data-id="${t.id}"><span>${i+1}回目 · ${t.date.slice(5).replace('-','/')}</span><b>${sc(t)!=null?pc(t)+'点':'-'} ›</b></div>`).join('')||'<div class="sub">まだ記録がありません</div>'}<div style="margin-top:8px"><button class="btn pri" data-a="tnew">＋ ${p.tries.length+1}回目を記録</button></div><div style="margin-top:8px;display:flex;justify-content:space-between"><button class="btn" data-a="pdel" data-id="${p.id}">この問題を削除</button><button class="btn" data-a="close">閉じる</button></div>`;
+else{const e=sh.ed;b=`<h3>${esc(p.name)} <span class="sub">${sh.n}回目</span></h3><div class="two"><div><label>解いた日</label><input type="date" data-e="date" value="${e.date}"></div><div><label>得点（100点満点）</label>${selN('score',e.score,R101,'選択','点')}</div></div>
+${r.m.kind==='過去問'?`<div class="two"><div><label>所要時間（分）</label><input data-e="min" inputmode="numeric" value="${esc(e.min)}"></div><div><label>目標時間</label><div style="padding:6px 0">${p.goal?esc(p.goal)+'分':'未設定'}</div></div></div>`:''}<label>この問題の論点</label><div class="chips">${chp(tps(),e.tp,'data-e="tp"')}</div><div id="mist" style="${e.score==='100'?'display:none':''}"><label>ミス原因</label><div class="chips">${chp(S.causes,e.fails,'data-e="fails"')}</div><label>間違えた論点</label><div class="chips">${chp(sh.opts,e.wt,'data-e="wt"')}</div></div>${er}
+<div style="display:flex;gap:6px;margin-top:10px"><button class="btn pri" style="flex:1" data-a="tsave">保存</button><button class="btn" data-a="tback">戻る</button>${sh.tid?`<button class="btn" data-a="tdel2" data-id="${sh.tid}">削除</button>`:''}</div>`}}
+return `<div class="ov" data-a="close"></div><div class="sheet">${b}</div>`};
+const matCard=(m,inner)=>{const n=m.probs.filter(p=>p.tries.length).length;return `<details ${inner?'style="border-top:1px solid var(--bd);margin-top:4px"':'class="card"'} data-k="m:${m.id}" ${op('m:'+m.id)}><summary><b>${esc(m.name)}</b> <span class="tag">${m.kind}</span> <span class="sub">${n}/${m.probs.length}問</span></summary>${m.probs.map(probRow).join('')}
+<details style="margin-top:6px"><summary class="sub">＋ 問題（小項目）を追加</summary><input id="pn_${m.id}" placeholder="例：問題5 現金過不足"><div style="margin-top:6px"><button class="btn" data-a="padd" data-id="${m.id}">追加</button></div></details>
 <div style="margin-top:6px"><button class="btn" data-a="mdel" data-id="${m.id}">この教材を削除</button></div></details>`};
 const cnt=(a,f='fails')=>{const g={};a.forEach(r=>(r.t[f]||[]).forEach(c=>g[c]=(g[c]||0)+1));return Object.entries(g).sort((x,y)=>y[1]-x[1])};
+const parts=(K='答練')=>{const tinfo=r=>{const m=+r.t.min,g=+r.p.goal;return ' · 所要 '+m+'分'+(g?'（目標 '+g+'分'+(m>g?'・<span class="x">超過 +'+(m-g)+'分</span>':'・時間内')+'）':'')};const R=allT().filter(r=>r.m.kind===K&&sc(r.t)!=null).sort((a,b)=>a.t.date.localeCompare(b.t.date)),l=R[R.length-1],M=S.mocks.filter(x=>x.subj===S.subj).sort((a,b)=>a.date.localeCompare(b.date));
+const tag=(a,c)=>a.map(x=>`<span class="tag" style="display:inline-block;margin:3px 4px 0 0;${c||''}">${esc(x)}</span>`).join(''),bad='background:var(--bad);color:#fff',n=R.length;
+const latest=l?`<div class="card" style="text-align:center"><div class="sub">最近の答練 · ${l.t.date.slice(5).replace('-','/')}</div><div style="font-weight:700">${esc(l.m.name)} ${esc(l.p.name)}</div><div style="font-size:44px;font-weight:800;line-height:1.1;color:var(--ac)">${pc(l.t)}<span style="font-size:16px;color:var(--sub)"> 点</span></div>
+<div style="margin-top:8px;text-align:left"><div class="sub">間違えた論点</div>${l.t.wt.length?tag(l.t.wt,bad):'<span class="sub">記録なし</span>'}${l.t.fails.length?`<div class="sub" style="margin-top:6px">ミス原因</div>${tag(l.t.fails)}`:''}</div></div>`:`<div class="card"><div class="sub">最近の答練</div><p class="sub">答練の結果がまだありません。教材タブで種類が「答練」の教材に記録すると、ここに表示されます。</p></div>`;
+const R12=R.slice(-12),wc=cnt(R,'wt'),wmx=wc.length?wc[0][1]:1,avg=n?Math.round(R.reduce((a,r)=>a+sc(r.t),0)/n*100):0,best=n?Math.max(...R.map(r=>pc(r.t))):0;
+const ana=n?`<div class="card"><h3>${K}の分析</h3><div class="grid g3" style="text-align:center"><div><div class="sub">回数</div><b style="font-size:18px">${n}</b></div><div><div class="sub">平均</div><b style="font-size:18px">${avg}点</b></div><div><div class="sub">最高</div><b style="font-size:18px">${best}点</b></div></div>${chart(R12.map(r=>r.t.date.slice(5).replace('-','/')),[{v:R12.map(r=>sc(r.t)*100),c:'var(--ac)'}])}
+<h3 style="margin-top:8px">間違えた論点ランキング</h3>${wc.length?wc.slice(0,6).map(([c,k],i)=>`<div style="margin:6px 0"><div class="sub">${i+1}. ${esc(c)} · ${k}回</div><div class="bar"><div style="width:${k/wmx*100}%;background:var(--bad)"></div></div></div>`).join(''):'<span class="sub">記録なし</span>'}</div>
+<div class="card"><h3>${K}の結果</h3>${R.slice().reverse().slice(0,10).map(r=>`<div style="border-top:1px solid var(--bd);padding:7px 0"><div style="display:flex;justify-content:space-between;gap:6px"><b>${esc(r.m.name)} ${esc(r.p.name)}</b><span class="sub">${r.t.date}</span></div><div>得点 <b>${pc(r.t)}</b>点${K==='過去問'&&r.t.min!==''&&r.t.min!=null?tinfo(r):''}</div>${r.t.wt.length?`<div class="sub">間違えた論点</div>${tag(r.t.wt,bad)}`:''}</div>`).join('')}</div>`:'';
+const lb=M.map(x=>x.date.slice(5).replace('-','/')),add='';
+const ch=M.length?`<div class="card"><h3>模試の推移</h3><div class="sub"><span class="dot" style="background:var(--ac)"></span>得点 <span class="dot" style="background:var(--sub)"></span>平均点</div>${chart(lb,[{v:M.map(x=>+x.score),c:'var(--ac)'},{v:M.map(x=>x.avg!==''?+x.avg:null),c:'var(--sub)',d:1}])}${M.some(x=>x.top!=='')?`<h3 style="margin-top:8px">上位%の推移（上ほど上位）</h3>${chart(lb,[{v:M.map(x=>x.top!==''?+x.top:null),c:'var(--mid)'}],1)}`:''}</div>`:'';
+const list=M.length?`<div class="card"><h3>模試の結果</h3>${M.slice().reverse().map(x=>`<div style="border-top:1px solid var(--bd);padding:7px 0;cursor:pointer" data-a="kedit" data-id="${x.id}"><div style="display:flex;justify-content:space-between;gap:6px"><b>${esc(x.name)}</b><span class="sub">${x.date} ›</span></div><div>得点 <b>${esc(x.score)}</b>点${x.avg!==''?' · 平均 '+esc(x.avg)+'点':''}${x.top!==''?' · 上位 '+esc(x.top)+'%':''}</div>${x.wt.length?`<div class="sub">間違えた論点</div>${tag(x.wt,bad)}`:''}</div>`).join('')}</div>`:'';
+return{latest,ana,ch,list,add}};
+const sumBars=g=>{const mx=Math.max(1,...g),t=g.reduce((a,b)=>a+b,0);return `<div class="sub">合計 <b style="font-size:16px;color:var(--tx)">${hj(t)}</b></div>`+(t?SUBJ.map((s,i)=>g[i]>0?`<div style="margin:6px 0"><div class="sub"><span class="dot" style="background:${SC[i]}"></span>${s} · ${hj(g[i])}</div><div class="bar"><div style="width:${g[i]/mx*100}%;background:${SC[i]}"></div></div></div>`:'').join(''):'<div class="sub">記録がありません</div>')};
+const monthCard=()=>{const ym=T0.slice(0,7);return `<div class="card"><h3>今月の科目別勉強時間</h3>${sumBars(SUBJ.map(sj=>S.times.filter(e=>e.subj===sj&&e.date.slice(0,7)===ym).reduce((a,e)=>a+tmin(e),0)))}</div>`};
+const fieldCard=()=>{const pr=curPeriod(),V=allT().filter(r=>sc(r.t)!=null&&r.t.date>=pr.start&&r.t.date<=pr.end),g={};V.forEach(r=>eff(r).forEach(c=>{const o=g[c]=g[c]||{s:0,m:0,n:0};o.s+=+r.t.score;o.m+=+r.t.max;o.n++}));
+const md={},wm={};S.lecs.filter(x=>x.subj===S.subj&&x.mood).forEach(x=>x.tp.forEach(c=>(md[c]=md[c]||[]).push(x.mood)));V.forEach(r=>(r.t.wt||[]).forEach(c=>wm[c]=(wm[c]||0)+1));
+const L=Object.entries(g).map(([c,o])=>({c,r:o.s/o.m,n:o.n})).sort((a,b)=>a.r-b.r),un=V.filter(r=>!eff(r).length).length;
+const cc=c=>{const A=V.filter(r=>(r.t.wt||[]).includes(c)),B=A.length?A:V.filter(r=>eff(r).includes(c));return cnt(B).slice(0,4)};
+const row=x=>{const mm=md[x.c],col=x.r<WEAK?'var(--bad)':x.r<GOOD?'var(--mid)':'var(--ok)',k=x.r<WEAK?cc(x.c):[];return `<div style="margin:6px 0"><div class="sub">${esc(x.c)} · ${Math.round(x.r*100)}%（${x.n}回${wm[x.c]?'・間違い'+wm[x.c]+'回':''}）${mm?' '+MOOD[5-Math.round(mm.reduce((a,b)=>a+b)/mm.length)]:''}</div><div class="bar"><div style="width:${x.r*100}%;background:${col}"></div></div>${k.length?`<div class="sub" style="margin-top:3px">ミス原因</div><div>${k.map(([q,n])=>`<span class="tag" style="display:inline-block;margin:2px 4px 0 0">${esc(q)} ${n}回</span>`).join('')}</div>`:''}</div>`};
+return `<div class="card"><h3>論点一覧（${S.subj}）</h3><div class="sub">集計期間 ${pr.start.replace(/-/g,'/')}〜${pr.end.replace(/-/g,'/')}</div><div class="sub"><span class="dot" style="background:var(--bad)"></span>${Math.round(WEAK*100)}%未満（苦手） <span class="dot" style="background:var(--mid)"></span>あと一歩 <span class="dot" style="background:var(--ok)"></span>${Math.round(GOOD*100)}%以上（完璧）</div>${L.length?L.map(row).join(''):'<span class="sub" style="display:block;margin-top:6px">論点を選んだ記録がまだありません</span>'}${un?`<p class="sub">論点が未選択の記録が${un}件あります</p>`:''}</div>`};
+const matTree=()=>{const L=mats().filter(m=>m.kind!=='答練'&&m.kind!=='過去問'),seen={},out=[];L.forEach(m=>{if(!m.parent){out.push(matCard(m));return}if(seen[m.parent])return;seen[m.parent]=1;const ch=L.filter(x=>x.parent===m.parent);out.push(`<details class="card" data-k="g:${esc(m.parent)}" ${op('g:'+m.parent)}><summary><b>${esc(m.parent)}</b> <span class="tag">${m.kind}</span> <span class="sub">${ch.length}項目</span></summary>${ch.map(x=>matCard(x,1)).join('')}</details>`)});return out.join('')};
+const drill=K=>{const P=parts(K);return head()+`<div style="margin-bottom:8px"><button class="btn pri" data-a="eanew" data-v="${K}">＋ ${K}を追加</button></div>`+mats().filter(m=>m.kind===K).map(m=>`<div class="card"><h3>${esc(m.name)}</h3>${m.probs.map(probRow).join('')||'<span class="sub">なし</span>'}</div>`).join('')+P.ana};
 const views={
-home(){const R=allT().filter(r=>r.m.kind==='答練'&&sc(r.t)!=null).sort((a,b)=>a.t.date.localeCompare(b.t.date)),l=R[R.length-1],M=S.mocks.filter(x=>x.subj===S.subj).sort((a,b)=>a.date.localeCompare(b.date));
-const tag=(a,c)=>a.map(x=>`<span class="tag" style="display:inline-block;margin:3px 4px 0 0;${c||''}">${esc(x)}</span>`).join('');
-const latest=l?`<div class="card" style="text-align:center"><div class="sub">最近の答練 · ${l.t.date.slice(5).replace('-','/')}</div><div style="font-weight:700">${esc(l.m.name)} ${esc(l.p.name)}</div><div style="font-size:44px;font-weight:800;line-height:1.1;color:var(--ac)">${esc(l.t.score)}<span style="font-size:18px;color:var(--sub)"> / ${esc(l.t.max)}</span></div><div class="sub">得点率 ${pc(l.t)}%${l.t.min!==''?' · '+l.t.min+'分'+(l.p.goal!==''?'（標準'+l.p.goal+'分）':''):''}</div>
-<div style="margin-top:8px;text-align:left"><div class="sub">間違えた論点</div>${(l.t.wt||[]).length?tag(l.t.wt,'background:var(--bad);color:#fff'):'<span class="sub">記録なし</span>'}${(l.t.fails||[]).length?`<div class="sub" style="margin-top:6px">ミス原因</div>${tag(l.t.fails)}`:''}</div></div>`:`<div class="card"><div class="sub">最近の答練</div><p class="sub">答練の結果がまだありません。教材タブで種類が「答練」の教材に記録すると、ここに表示されます。</p></div>`;
-const lb=M.map(x=>x.date.slice(5).replace('-','/')),pp=(v,m)=>v!==''&&v!=null&&+m?+v/+m*100:null;
-const ch=M.length?`<div class="card"><h3>模試の推移（得点率%）</h3><div class="sub"><span class="dot" style="background:var(--ac)"></span>自分 <span class="dot" style="background:var(--sub)"></span>平均点</div>${chart(lb,[{v:M.map(x=>pp(x.score,x.max)),c:'var(--ac)'},{v:M.map(x=>pp(x.avg,x.max)),c:'var(--sub)',d:1}])}
-${M.some(x=>+x.rank&&+x.total)?`<h3 style="margin-top:8px">順位の推移（上位%・上ほど上位）</h3>${chart(lb,[{v:M.map(x=>+x.rank&&+x.total?x.rank/x.total*100:null),c:'var(--mid)'}],1)}`:''}</div>`:'';
-const list=M.length?`<div class="card"><h3>模試の結果</h3>${M.slice().reverse().map(x=>`<div style="border-top:1px solid var(--bd);padding:7px 0"><div style="display:flex;justify-content:space-between;gap:6px"><b>${esc(x.name)}</b><span class="sub">${x.date}</span></div>
-<div>得点 <b>${esc(x.score)}</b>/${esc(x.max)}（${Math.round(pp(x.score,x.max)||0)}%）${x.avg!==''?' · 平均 '+esc(x.avg):''}${+x.rank?' · 順位 '+esc(x.rank)+(+x.total?'/'+esc(x.total)+'（上位'+(x.rank/x.total*100).toFixed(1)+'%）':''):''}</div>${(x.wt||[]).length?`<div class="sub">間違えた論点</div>${tag(x.wt,'background:var(--bad);color:#fff')}`:''}<div style="margin-top:4px"><button class="btn" data-a="kdel" data-id="${x.id}">削除</button></div></div>`).join('')}</div>`:'';
-const add=`<div class="card"><details data-k="kadd" ${op('kadd')}><summary><b>＋ 模試の結果を記録</b></summary><label>模試名</label><input id="kn" placeholder="例：第2回 全国模試"><label>受験日</label><input id="kd" type="date" value="${T0}">
-<div class="two"><div><label>得点</label><input id="ks" inputmode="decimal"></div><div><label>満点</label><input id="km" inputmode="decimal" value="100"></div></div>
-<div class="two"><div><label>平均点</label><input id="ka" inputmode="decimal"></div><div></div></div><div class="two"><div><label>順位</label><input id="kr" inputmode="numeric"></div><div><label>受験者数</label><input id="kt" inputmode="numeric"></div></div>
-<label>間違えた論点（複数選択可）</label><div class="chips">${tps().map(c=>`<label><input type="checkbox" class="mz" value="${esc(c)}">${esc(c)}</label>`).join('')}</div><div style="margin-top:8px"><button class="btn pri" data-a="kadd">記録する</button></div></details></div>`;
-return head()+cd()+latest+ch+list+add},
-mat(){return head()+`<div class="card"><details><summary><b>＋ 教材（大項目）を追加</b></summary><label>教材名</label><input id="mn" placeholder="例：計算問題集4 個別編"><label>種類</label><select id="mk">${KINDS.map(k=>`<option>${k}</option>`).join('')}</select><div style="margin-top:8px"><button class="btn" data-a="madd">追加</button></div></details></div>`
-+(mats().map(matCard).join('')||'<p class="sub">教材を追加してください。</p>')
-+`<div class="card"><h3>論点の候補（${S.subj}）</h3><div class="chips">${tps().map((c,k)=>`<label>${esc(c)} <button class="btn" style="padding:0 6px" data-a="tpdel" data-v="${k}">×</button></label>`).join('')}</div><div style="display:flex;gap:6px;margin-top:6px"><input id="tn" placeholder="例：有価証券"><button class="btn" data-a="tpadd" style="white-space:nowrap">追加</button></div></div>
-<div class="card"><h3>ミス原因の候補</h3><div class="chips">${S.causes.map((c,k)=>`<label>${esc(c)} <button class="btn" style="padding:0 6px" data-a="cdel" data-v="${k}">×</button></label>`).join('')}</div><div style="display:flex;gap:6px;margin-top:6px"><input id="cn" placeholder="例：符号ミス"><button class="btn" data-a="cadd" style="white-space:nowrap">追加</button></div></div>
-<div class="card"><button class="btn" data-a="reset">全データを初期化</button></div>`},
+home(){const ym=T0.slice(0,7),tm=S.times.filter(e=>e.subj===S.subj&&e.date.slice(0,7)===ym).reduce((a,e)=>a+tmin(e),0),goal=+getGoal(S.subj,ym)||0,pc2=goal?Math.round(tm/(goal*60)*100):0,lc=S.lecs.filter(x=>x.subj===S.subj&&x.done&&(x.date||'').slice(0,7)===ym).length;
+return head()+cd()+`<div class="card"><h3>やった</h3><div><b style="font-size:22px">${hj(tm)}</b>${goal?` <span class="sub">/ 目標 ${goal}時間</span>`:''}</div>${goal?`<div class="bar" style="margin-top:6px"><div style="width:${Math.min(100,pc2)}%;background:var(--ac)"></div></div><div class="sub">達成率 ${pc2}%（残り ${hj(Math.max(0,Math.round(goal*60)-tm))}）</div>`:'<div class="sub">目標時間は記録タブで設定できます</div>'}</div><div class="card"><h3>受けた</h3><b style="font-size:22px">${lc}</b> 回</div>`},
+ens(){return drill('答練')},
+past(){return drill('過去問')},
+mock(){const P=parts();return head()+`<div style="margin-bottom:8px"><button class="btn pri" data-a="knew">＋ 模試の結果を記録</button></div>`+(P.ch+P.list||'<p class="sub">模試の結果がまだありません。</p>')},
+mat(){return head()+`<div style="margin-bottom:8px"><button class="btn pri" data-a="manew">＋ 教材を追加</button></div>`
++(matTree()||'<p class="sub">教材を追加してください。</p>')
+},
+cause(){const T=S.mats.flatMap(m=>m.probs.flatMap(p=>p.tries)),ym=T0.slice(0,7),n=c=>T.filter(t=>t.fails.includes(c)).length,nm2=c=>T.filter(t=>t.fails.includes(c)&&t.date.slice(0,7)===ym).length;
+return `<div class="card"><h2>ミス原因一覧</h2><div class="sub">全科目の記録から集計（今月／累計）</div>${S.causes.map((c,k)=>`<div class="row"><div><b>${esc(c)}</b><div class="sub">今月 ${nm2(c)}回 · 累計 ${n(c)}回</div></div><button class="btn" data-a="cdel" data-v="${k}">削除</button></div>`).join('')||'<span class="sub">原因がありません</span>'}</div><div class="card"><h3>原因を追加</h3><div style="display:flex;gap:6px"><input id="cn" placeholder="例：符号ミス"><button class="btn" data-a="cadd" style="white-space:nowrap">追加</button></div></div>`},
+topic(){const V=allT(),stat=c=>{const A=V.filter(r=>sc(r.t)!=null&&eff(r).includes(c));return A.length?{n:A.length,r:Math.round(A.reduce((a,r)=>a+sc(r.t),0)/A.length*100)}:null};
+return head()+`<div class="card"><h2>論点一覧（${S.subj}）</h2>${tps().map((c,k)=>{const x=stat(c);return `<div class="row"><div><b>${esc(c)}</b><div class="sub">${x?x.n+'回 · 平均 '+x.r+'%':'記録なし'}</div></div><button class="btn" data-a="tpdel" data-v="${k}">削除</button></div>`}).join('')||'<span class="sub">論点がありません</span>'}</div><div class="card"><h3>論点を追加</h3><div style="display:flex;gap:6px"><input id="tn" placeholder="例：有価証券"><button class="btn" data-a="tpadd" style="white-space:nowrap">追加</button></div></div>`},
+bkx(){return `<div class="card"><h2>バックアップ書き出し</h2><div class="sub">更新の前などに書き出しておくと安心です。全科目のデータが入ります。</div><div style="margin:8px 0"><button class="btn pri" data-a="bkexp">ファイルに書き出す</button></div>${bkMsg?`<div class="sub">${bkMsg}</div>`:''}</div><div class="card"><h3>テキストで書き出す</h3><div class="sub">ファイルが使えないとき用です。</div><div style="margin:6px 0"><button class="btn" data-a="bkshow">書き出しテキストを表示</button></div><textarea id="bk" rows="5" readonly>${esc(bkTxt)}</textarea></div>`},
+bki(){return `<div class="card"><h2>バックアップ読み込み</h2><div class="sub">読み込むと、現在のデータはすべて置き換わります。</div><div style="margin:8px 0"><label class="btn" style="display:inline-block;margin:0;color:var(--tx);font-size:11.5px;cursor:pointer">ファイルから読み込む<input id="imp" type="file" accept=".json,application/json" hidden></label></div>${bkMsg?`<div class="sub">${bkMsg}</div>`:''}${pend?`<div class="card" style="background:var(--acl);border:0;margin-top:6px"><div>読み込む内容：${sm(pend)}</div><div class="sub">現在のデータはすべて置き換わります。</div><div style="display:flex;gap:6px;margin-top:6px"><button class="btn pri" style="width:auto;padding:6px 14px" data-a="bkok">置き換える</button><button class="btn" data-a="bkno">やめる</button></div></div>`:''}</div>
+<div class="card"><h3>テキストから読み込む</h3><textarea id="bk" rows="5" placeholder="書き出したテキストを貼り付け"></textarea><div style="margin-top:6px"><button class="btn" data-a="bkimp">この内容を読み込む</button></div></div><div class="card"><button class="btn" data-a="reset">全データを初期化</button></div>`},
 lec(){const L=S.lecs.filter(x=>x.subj===S.subj);
-return head()+`<div class="card"><h2>講義一覧</h2><div class="sub">受講済 ${L.filter(x=>x.done).length}/${L.length}</div>${L.map(x=>`<div style="border-top:1px solid var(--bd);padding:6px 0"><div style="display:flex;gap:8px;align-items:center"><button class="btn ${x.done?'pri':''}" style="${x.done?'width:auto;padding:4px 10px;':''}white-space:nowrap" data-a="ldone" data-id="${x.id}">${x.done?'✓ 受講済':'未受講'}</button><b style="flex:1">${esc(x.title)}</b><span class="sub">${x.done?x.date.slice(5):''}</span></div>
-<details data-k="l:${x.id}" ${op('l:'+x.id)}><summary class="sub">理解度 ${x.mood?MOOD[5-x.mood]:'未'}${x.tp.length?' · '+esc(x.tp.join('・')):''}</summary><label>受講日</label><input type="date" data-l="${x.id}" data-f="date" value="${x.date}"><label>理解度</label><div style="display:flex;gap:6px">${MOOD.map((e,i)=>`<button class="btn" style="font-size:19px;padding:1px 8px;${x.mood===5-i?'background:var(--acl);box-shadow:0 0 0 1.5px var(--ac) inset':''}" data-a="mood" data-id="${x.id}" data-v="${5-i}">${e}</button>`).join('')}</div>
-<label>論点（複数選択可）</label><div class="chips">${tps().map(c=>`<label><input type="checkbox" data-l="${x.id}" data-f="tp" value="${esc(c)}" ${x.tp.includes(c)?'checked':''}>${esc(c)}</label>`).join('')}</div><div style="margin-top:6px"><button class="btn" data-a="ldel" data-id="${x.id}">この講義を削除</button></div></details></div>`).join('')||'<p class="sub">講義を追加してください。</p>'}</div>
-<div class="card"><h3>講義を追加</h3><input id="ln" placeholder="例：第5回 固定資産"><div style="margin-top:8px"><button class="btn" data-a="ladd">追加</button></div></div>`},
-stats(){const R=allT(),ym=T0.slice(0,7),Rm=R.filter(r=>r.t.date.slice(0,7)===ym),V=R.filter(r=>sc(r.t)!=null),g={};
-V.forEach(r=>eff(r).forEach(c=>{const o=g[c]=g[c]||{s:0,m:0,n:0};o.s+=+r.t.score;o.m+=+r.t.max;o.n++}));
-const md={};S.lecs.filter(x=>x.subj===S.subj&&x.mood).forEach(x=>x.tp.forEach(c=>(md[c]=md[c]||[]).push(x.mood)));
-const wm={};V.forEach(r=>(r.t.wt||[]).forEach(c=>wm[c]=(wm[c]||0)+1));
-const L=Object.entries(g).map(([c,o])=>({c,r:o.s/o.m,n:o.n})).sort((a,b)=>a.r-b.r),weak=L.filter(x=>x.r<WEAK),mid=L.filter(x=>x.r>=WEAK&&x.r<GOOD),good=L.filter(x=>x.r>=GOOD).reverse();
-const row=(x,col)=>{const mm=md[x.c];return `<div style="margin:6px 0"><div class="sub">${esc(x.c)} · ${Math.round(x.r*100)}%（${x.n}回${wm[x.c]?'・間違い'+wm[x.c]+'回':''}）${mm?' '+MOOD[5-Math.round(mm.reduce((a,b)=>a+b)/mm.length)]:''}</div><div class="bar"><div style="width:${x.r*100}%;background:${col}"></div></div></div>`};
-const grp=(t,a,col)=>`<div class="card"><h3>${t}</h3>${a.length?a.map(x=>row(x,col)).join(''):'<span class="sub">該当する論点はありません</span>'}</div>`;
-const tm=S.times.filter(e=>e.subj===S.subj&&e.date.slice(0,7)===ym).reduce((a,e)=>a+tmin(e),0),tl=Rm.filter(r=>r.t.min!==''&&r.p.goal!==''),ti=tl.filter(r=>+r.t.min<=+r.p.goal).length,tp=tl.length?Math.round(ti/tl.length*100):0;
-const wc=cnt(Rm,'wt'),wmx=wc.length?wc[0][1]:1,wmons=[...new Set(R.filter(r=>(r.t.wt||[]).length).map(r=>r.t.date.slice(0,7)))].sort().reverse().slice(0,6),cm0=cnt(Rm),mx=cm0.length?cm0[0][1]:1,mons=[...new Set(R.filter(r=>(r.t.fails||[]).length).map(r=>r.t.date.slice(0,7)))].sort().reverse().slice(0,6),un=V.filter(r=>!eff(r).length).length;
-return head()+`<div class="card"><h3>今月（${+ym.slice(5)}月）</h3><div class="grid g3"><div><div class="sub">学習時間</div><b style="font-size:20px">${hj(tm)}</b></div><div><div class="sub">解いた回数</div><b style="font-size:20px">${Rm.length}</b></div><div><div class="sub">受講済講義</div><b style="font-size:20px">${S.lecs.filter(x=>x.subj===S.subj&&x.done).length}</b></div></div></div>
-${grp('😰 苦手分野（得点率 '+Math.round(WEAK*100)+'%未満）',weak,'var(--bad)')}${grp('あと一歩の分野',mid,'var(--mid)')}${grp('✨ 完璧分野（'+Math.round(GOOD*100)+'%以上）',good,'var(--ok)')}
-${un?`<p class="sub">論点が未選択の記録が${un}件あります（教材タブで論点を選ぶと反映されます）</p>`:''}
-<div class="card"><h3>標準時間内の達成率（今月）</h3>${tl.length?`<div class="sub">${tp}%（${ti}/${tl.length}回）</div><div class="bar"><div style="width:${tp}%;background:var(--ac)"></div></div>`:'<span class="sub">所要時間と標準時間の記録がありません</span>'}</div>
-<div class="card"><h3>ミス原因ランキング（${+ym.slice(5)}月）</h3>${cm0.length?cm0.map(([c,n],k)=>`<div style="margin:6px 0"><div class="sub">${k+1}. ${esc(c)} · ${n}回</div><div class="bar"><div style="width:${n/mx*100}%;background:var(--bad)"></div></div></div>`).join(''):'<span class="sub">今月のミス原因の記録はありません</span>'}</div>
-<div class="card"><h3>月ごとのミス原因</h3>${mons.length?mons.map(m=>{const c=cnt(R.filter(r=>r.t.date.slice(0,7)===m));return `<div style="margin:7px 0"><b>${m.slice(0,4)}年${+m.slice(5)}月</b> <span class="sub">計${c.reduce((a,x)=>a+x[1],0)}回</span><div>${c.map(([k,n])=>`<span class="tag" style="display:inline-block;margin:3px 4px 0 0">${esc(k)} ${n}回</span>`).join('')}</div></div>`}).join(''):'<span class="sub">記録なし</span>'}</div>
-<div class="card"><h3>間違えた論点ランキング（${+ym.slice(5)}月）</h3>${wc.length?wc.map(([c,n],k)=>`<div style="margin:6px 0"><div class="sub">${k+1}. ${esc(c)} · ${n}回</div><div class="bar"><div style="width:${n/wmx*100}%;background:var(--mid)"></div></div></div>`).join(''):'<span class="sub">今月の記録はありません</span>'}</div>
-<div class="card"><h3>月ごとの間違えた論点</h3>${wmons.length?wmons.map(m=>{const c=cnt(R.filter(r=>r.t.date.slice(0,7)===m),'wt');return `<div style="margin:7px 0"><b>${m.slice(0,4)}年${+m.slice(5)}月</b> <span class="sub">計${c.reduce((a,x)=>a+x[1],0)}回</span><div>${c.map(([k,n])=>`<span class="tag" style="display:inline-block;margin:3px 4px 0 0">${esc(k)} ${n}回</span>`).join('')}</div></div>`}).join(''):'<span class="sub">記録なし</span>'}</div>`},
-time(){const ym=cy+'-'+p2(cm+1),by=(a)=>{const g=SUBJ.map(()=>0);a.forEach(e=>g[SUBJ.indexOf(e.subj)]+=tmin(e));return g};
-const nav=`<div class="top"><button class="btn" data-a="nav" data-v="-1">‹</button><b>${rv==='m'?cy+'年'+(cm+1)+'月':cy+'年'}</b><button class="btn" data-a="nav" data-v="1">›</button></div><div class="seg">${[['m','月'],['y','年']].map(([k,n])=>`<button class="${rv===k?'on':''}" data-a="rv" data-v="${k}">${n}</button>`).join('')}</div>`;
-const sumBars=g=>{const mx=Math.max(1,...g),t=g.reduce((a,b)=>a+b,0);return `<div class="sub">合計 <b style="font-size:16px;color:var(--tx)">${hj(t)}</b></div>`+SUBJ.map((s,i)=>`<div style="margin:6px 0"><div class="sub"><span class="dot" style="background:${SC[i]}"></span>${s} · ${hj(g[i])}</div><div class="bar"><div style="width:${g[i]/mx*100}%;background:${SC[i]}"></div></div></div>`).join('')};
-if(rv==='y'){const E=S.times.filter(e=>e.date.slice(0,4)===String(cy)),mt=Array.from({length:12},(_,i)=>E.filter(e=>+e.date.slice(5,7)===i+1).reduce((a,e)=>a+tmin(e),0)),mx=Math.max(1,...mt);
-return nav+`<div class="card"><h3>${cy}年の科目別</h3>${sumBars(by(E))}</div><div class="card"><h3>月ごとの学習時間</h3>${mt.map((m,i)=>`<div style="margin:6px 0"><div class="sub">${i+1}月 · ${hj(m)}</div><div class="bar"><div style="width:${m/mx*100}%;background:var(--ac)"></div></div></div>`).join('')}</div>`}
-const E=S.times.filter(e=>e.date.slice(0,7)===ym),dt={};E.forEach(e=>dt[e.date]=(dt[e.date]||0)+tmin(e));
+return head()+`<div style="margin-bottom:8px"><button class="btn pri" data-a="lnew">＋ 講義を追加</button></div><div class="card"><h2>講義一覧</h2><div class="sub">受講済 ${L.filter(x=>x.done).length}/${L.length}</div>${L.map(x=>`<div style="border-top:1px solid var(--bd);padding:6px 0;display:flex;gap:8px;align-items:center"><button class="btn ${x.done?'pri':''}" style="${x.done?'width:auto;padding:4px 10px;':''}white-space:nowrap" data-a="ldone" data-id="${x.id}">${x.done?'✓ 受講済':'未受講'}</button><div style="flex:1;cursor:pointer" data-a="ledit" data-id="${x.id}"><b>${esc(x.title)}</b><div class="sub">${x.done&&x.date?x.date.slice(5).replace('-','/'):''} ${x.mood?MOOD[5-x.mood]:''} ${x.tp.length?esc(x.tp.join('・')):''}</div></div><span class="sub">›</span></div>`).join('')||'<p class="sub">講義を追加してください。</p>'}</div>`},
+stats(){const pr=curPeriod(),R=allT(),ym=T0.slice(0,7),Rm=R.filter(r=>r.t.date.slice(0,7)===ym),Rp=R.filter(r=>r.t.date>=pr.start&&r.t.date<=pr.end);
+const rk=(arr,f,col,empty)=>{const c=cnt(arr,f),mx=c.length?c[0][1]:1;return c.length?c.map(([k,n],i)=>`<div style="margin:6px 0"><div class="sub">${i+1}. ${esc(k)} · ${n}回</div><div class="bar"><div style="width:${n/mx*100}%;background:${col}"></div></div></div>`).join(''):`<span class="sub">${empty}</span>`};
+return head()+fieldCard()+`<div class="card"><h3>ミス原因ランキング（${+ym.slice(5)}月）</h3>${rk(Rm,'fails','var(--bad)','今月の記録はありません')}</div><div class="card"><h3>間違えた論点ランキング</h3><div class="sub">集計期間 ${pr.start.replace(/-/g,'/')}〜${pr.end.replace(/-/g,'/')}</div>${rk(Rp,'wt','var(--mid)','期間内の記録はありません')}</div>`},
+time(){const ym=cy+'-'+p2(cm+1),mine=S.times.filter(e=>e.subj===S.subj),gy=T0.slice(0,7);
+const nav=`<div class="top"><button class="btn" data-a="nav" data-v="-1">‹</button><b>${rv==='m'?cy+'年'+(cm+1)+'月':yk===0?'今期（直近の試験まで）':yk+'期前'}</b><button class="btn" data-a="nav" data-v="1">›</button></div><div class="seg">${[['m','月'],['y','年']].map(([k,n])=>`<button class="${rv===k?'on':''}" data-a="rv" data-v="${k}">${n}</button>`).join('')}</div>`;
+if(rv==='y'){const y0=new Date().getFullYear()-yk,pr=period(S.subj,yk)||{start:y0+'-01-01',end:y0+'-12-31',nd:1},E=mine.filter(x=>x.date>=pr.start&&x.date<=pr.end),mm={};E.forEach(x=>{const k=x.date.slice(0,7);mm[k]=(mm[k]||0)+tmin(x)});
+const ms=[];let[yy,mo]=pr.start.slice(0,7).split('-').map(Number);const[ey,em]=pr.end.slice(0,7).split('-').map(Number);while(yy<ey||(yy===ey&&mo<=em)){ms.push(yy+'-'+p2(mo));mo++;if(mo>12){mo=1;yy++}}
+const mx=Math.max(1,...ms.map(k=>mm[k]||0));
+return head()+nav+`<div class="card"><div class="sub">${S.subj}：${pr.nd?'試験日が未設定のため'+y0+'年（暦年）':pr.start.replace(/-/g,'/')+'〜'+pr.end.replace(/-/g,'/')}</div><div style="margin:4px 0">合計 <b style="font-size:16px">${hj(E.reduce((a,x)=>a+tmin(x),0))}</b></div>${ms.map(k=>{const g=+getGoal(S.subj,k)||0,v=mm[k]||0,r=g?Math.round(v/(g*60)*100):null;return `<div style="margin:6px 0"><div class="sub">${k.slice(0,4)}年${+k.slice(5)}月 · ${hj(v)}${g?' / 目標 '+g+'時間（'+r+'%）':'（目標未設定）'}</div><div class="bar"><div style="width:${r==null?0:Math.min(100,r)}%;background:var(--ac)"></div></div></div>`}).join('')}</div>`}
+const gm=mine.filter(e=>e.date.slice(0,7)===gy).reduce((a,e)=>a+tmin(e),0),goal=getGoal(S.subj,gy),gp=+goal?Math.round(gm/(+goal*60)*100):0;
+const goalCard=`<div class="card"><h3>目標時間</h3><div style="display:flex;align-items:center;gap:6px"><input id="gl" inputmode="decimal" value="${esc(goal)}" placeholder="0"> 時間 <span class="sub">現在 ${hj(gm)}${+goal?'（'+gp+'%）':''}</span></div>${+goal?`<div class="bar" style="margin-top:6px"><div style="width:${Math.min(100,gp)}%;background:var(--ac)"></div></div>`:''}</div>`;
+const E=mine.filter(e=>e.date.slice(0,7)===ym),dt={};E.forEach(e=>dt[e.date]=(dt[e.date]||0)+tmin(e));
 const first=new Date(cy,cm,1).getDay(),dim=new Date(cy,cm+1,0).getDate();let cells='<div></div>'.repeat(first);
 for(let d=1;d<=dim;d++){const ds=ym+'-'+p2(d);cells+=`<button class="day ${ds===sd?'on':''} ${ds===T0?'td':''}" data-a="day" data-v="${ds}"><span>${d}</span><i>${dt[ds]?hm(dt[ds]):''}</i></button>`}
-const DE=S.times.filter(e=>e.date===sd).sort((a,b)=>a.start.localeCompare(b.start));
-return nav+`<div class="card"><div class="cal">${'日月火水木金土'.split('').map(x=>`<div class="wd">${x}</div>`).join('')}${cells}</div></div>
-<div class="card"><h3>${+sd.slice(5,7)}月${+sd.slice(8)}日の記録 <span class="sub">${hj(DE.reduce((a,e)=>a+tmin(e),0))}</span></h3>${DE.map(e=>`<div class="row"><div><span class="dot" style="background:${SC[SUBJ.indexOf(e.subj)]}"></span><b>${e.subj}</b> <span class="sub">${e.start}〜${e.end}（${hj(tmin(e))}）</span></div><button class="btn" data-a="xdel" data-id="${e.id}">削除</button></div>`).join('')||'<span class="sub">まだ記録がありません</span>'}
-<label>科目</label><select id="xj">${SUBJ.map(s=>`<option ${s===S.subj?'selected':''}>${s}</option>`).join('')}</select><div class="two"><div><label>何時何分から</label><input id="xs" type="time"></div><div><label>何時何分まで</label><input id="xe" type="time"></div></div><div style="margin-top:8px"><button class="btn pri" data-a="xadd">この日に追加</button></div></div>
-<div class="card"><h3>${cm+1}月の科目別</h3>${sumBars(by(E))}</div>`}};
-function render(){$('#app').innerHTML=views[tab]();$('#nav').innerHTML=TABS.map(([k,ic,n])=>`<button class="${k===tab?'on':''}" data-a="tab" data-v="${k}"><i>${ic}</i>${n}</button>`).join('')}
+const DE=mine.filter(e=>e.date===sd).sort((a,b)=>a.start.localeCompare(b.start));
+return head()+nav+goalCard+`<div class="card"><div class="cal">${'日月火水木金土'.split('').map(x=>`<div class="wd">${x}</div>`).join('')}${cells}</div></div>
+<div class="card"><h3>${+sd.slice(5,7)}月${+sd.slice(8)}日の記録（${S.subj}） <span class="sub">${hj(DE.reduce((a,e)=>a+tmin(e),0))}</span></h3>${DE.map(e=>`<div class="row"><div><b>${e.start}〜${e.end}</b> <span class="sub">（${hj(tmin(e))}）</span></div><button class="btn" data-a="xdel" data-id="${e.id}">削除</button></div>`).join('')||'<span class="sub">まだ記録がありません</span>'}
+<div class="two"><div><label>何時何分から</label><input id="xs" type="time"></div><div><label>何時何分まで</label><input id="xe" type="time"></div></div><div style="margin-top:8px"><button class="btn pri" data-a="xadd">この日に追加</button></div></div>`}
+};
+function render(){const o=$('.seg'),sl=o&&o.scrollLeft||0;$('#app').innerHTML=views[tab]()+sheet();
+try{const a=$('#app');const n=a.querySelector('.seg');if(n){n.scrollLeft=sl;const on=n.querySelector('.on');if(on&&n.querySelector('[data-a="subj"]')&&n.scrollWidth>n.clientWidth)n.scrollLeft=on.offsetLeft-(n.clientWidth-on.offsetWidth)/2}}catch(e){}$('#nav').innerHTML=TABS.map(([k,ic,n])=>`<button class="${k===tab?'on':''}" data-a="tab" data-v="${k}"><i>${ic}</i>${n}</button>`).join('')}
 document.addEventListener('toggle',e=>{const k=e.target.dataset&&e.target.dataset.k;if(k)e.target.open?OPEN.add(k):OPEN.delete(k)},true);
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.tagName==='SELECT'||b.tagName==='INPUT')return;const a=b.dataset.a,v=b.dataset.v,id=b.dataset.id;
-if(a==='tab')tab=v;
+if(a==='tab'){tab=v;bkMsg=''}
 else if(a==='subj'){S.subj=v;editEx=false}
 else if(a==='open'){const r=findProb(id);OPEN.add('m:'+r.m.id);OPEN.add('p:'+id);tab='mat'}
 else if(a==='madd'){const n=$('#mn').value.trim();if(!n)return;const m={id:uid(),subj:S.subj,name:n,kind:$('#mk').value,probs:[]};S.mats.push(m);OPEN.add('m:'+m.id)}
 else if(a==='mdel'){if(ask(b))return;S.mats=S.mats.filter(m=>m.id!==id)}
-else if(a==='padd'){const n=$('#pn_'+id).value.trim();if(!n)return;const m=S.mats.find(m=>m.id===id);m.probs.push({id:uid(),name:n,goal:$('#pg_'+id).value.trim(),tp:[],tries:[]})}
-else if(a==='pdel'){if(ask(b))return;const r=findProb(id);r.m.probs=r.m.probs.filter(p=>p.id!==id)}
-else if(a==='tadd'){const r=findProb(id),l=r.p.tries[r.p.tries.length-1],t={id:uid(),date:T0,score:'',max:l?l.max:'10',min:'',fails:[],wt:[],tp:r.p.tp.slice()};r.p.tries.push(t);OPEN.add('p:'+id)}
-else if(a==='tdel'){if(ask(b))return;const r=findTry(id);r.p.tries=r.p.tries.filter(t=>t.id!==id)}
+else if(a==='padd'){const n=$('#pn_'+id).value.trim();if(!n)return;const m=S.mats.find(m=>m.id===id);m.probs.push({id:uid(),name:n,goal:'',tp:[],tries:[]})}
+else if(a==='pdel'){if(ask(b))return;sh=null;const r=findProb(id);r.m.probs=r.m.probs.filter(p=>p.id!==id)}
+else if(a==='pop')sh={m:'p',pid:id};
+else if(a==='close')sh=null;
+else if(a==='knew')sh={m:'k',kid:null,ed:{name:'',date:T0,score:'',avg:'',top:'',wt:[]}};
+else if(a==='kedit'){const x=S.mocks.find(x=>x.id===id);sh={m:'k',kid:id,ed:{name:x.name,date:x.date,score:x.score,avg:x.avg,top:x.top,wt:x.wt.slice()}}}
+else if(a==='ksave'){const e=sh.ed;if(!e.name.trim()||e.score===''){sh.err='模試名と得点を入力してください';render();return}const o={id:sh.kid||uid(),subj:S.subj,name:e.name.trim(),date:e.date||T0,score:e.score,max:'100',avg:e.avg,top:e.top,wt:e.wt};if(sh.kid)S.mocks=S.mocks.map(x=>x.id===sh.kid?o:x);else S.mocks.push(o);sh=null}
+else if(a==='kdel2'){if(ask(b))return;S.mocks=S.mocks.filter(x=>x.id!==id);sh=null}
+else if(a==='lnew')sh={m:'l',lid:null,ed:{title:'',date:'',mood:0,tp:[],done:'0'}};
+else if(a==='ledit'){const x=S.lecs.find(x=>x.id===id);sh={m:'l',lid:id,ed:{title:x.title,date:x.date||'',mood:x.mood||0,tp:x.tp.slice(),done:x.done?'1':'0'}}}
+else if(a==='mood2')sh.ed.mood=sh.ed.mood===+v?0:+v;
+else if(a==='lsave'){const e=sh.ed;if(!e.title.trim()){sh.err='講義名を入力してください';render();return}const d=e.done==='1',o={id:sh.lid||uid(),subj:S.subj,title:e.title.trim(),done:d,date:e.date||(d?T0:''),tp:e.tp,mood:e.mood};if(sh.lid)S.lecs=S.lecs.map(x=>x.id===sh.lid?o:x);else S.lecs.push(o);sh=null}
+else if(a==='ldel2'){if(ask(b))return;S.lecs=S.lecs.filter(x=>x.id!==id);sh=null}
+else if(a==='eanew')sh={m:'ea',kind:v,ed:{series:v==='過去問'?'過去試験問題集':'',name:'',no:'',goal:''}};
+else if(a==='manew')sh={m:'ma',ed:{parent:'',name:'',kind:'計算'}};
+else if(a==='msave'){const e=sh.ed,pa=e.parent.trim(),n3=e.name.trim();if(!pa){sh.err='大項目名を入力してください';render();return}const name=n3||pa,parent=n3?pa:undefined;let m=S.mats.find(x=>x.subj===S.subj&&x.kind===e.kind&&x.name===name&&(x.parent||'')===(parent||''));if(!m){m={id:uid(),subj:S.subj,name,kind:e.kind,probs:[]};if(parent)m.parent=parent;S.mats.push(m)}OPEN.add('g:'+pa);OPEN.add('m:'+m.id);sh=null}
+else if(a==='easave'){const e=sh.ed,K=sh.kind,sr=e.series.trim(),n2=K==='過去問'?(e.no?'第'+e.no+'回':''):e.name.trim();if(!sr||!n2){sh.err=K==='過去問'?'教材名と回を選んでください':'教材名と答練名を入力してください';render();return}let m=S.mats.find(m=>m.subj===S.subj&&m.kind===K&&m.name===sr);if(!m){m={id:uid(),subj:S.subj,name:sr,kind:K,probs:[]};S.mats.push(m)}const p={id:uid(),name:n2,goal:K==='過去問'?(e.goal||'').trim():'',tp:[],tries:[]};m.probs.push(p);sh={m:'p',pid:p.id}}
+else if(a==='tnew'){const p=findProb(sh.pid).p;sh={m:'t',pid:sh.pid,tid:null,n:p.tries.length+1,opts:p.tp.length?p.tp.slice():tps().slice(),ed:{date:T0,score:'',min:'',fails:[],tp:p.tp.slice(),wt:[]}}}
+else if(a==='tedit'){const r=findTry(id),t=r.t;sh={m:'t',pid:sh.pid,tid:id,n:r.p.tries.indexOf(t)+1,opts:t.tp.length?t.tp.slice():(r.p.tp.length?r.p.tp.slice():tps().slice()),ed:{date:t.date,score:sc(t)!=null?String(Math.round(sc(t)*100)):'',min:t.min||'',fails:t.fails.slice(),tp:t.tp.slice(),wt:t.wt.slice()}}}
+else if(a==='tback')sh={m:'p',pid:sh.pid};
+else if(a==='tsave'){const e=sh.ed,v=parseFloat(e.score),p=findProb(sh.pid).p;if(isNaN(v)||v<0||v>100){sh.err='得点を0〜100で入力してください';render();return}
+const t={id:sh.tid||uid(),date:e.date||T0,score:String(v),max:'100',min:e.min,fails:v===100?[]:e.fails,tp:e.tp,wt:v===100?[]:e.wt};if(sh.tid)p.tries=p.tries.map(x=>x.id===sh.tid?t:x);else p.tries.push(t);sh={m:'p',pid:sh.pid}}
+else if(a==='tdel2'){if(ask(b))return;const p=findProb(sh.pid).p;p.tries=p.tries.filter(t=>t.id!==id);sh={m:'p',pid:sh.pid}}
 else if(a==='ladd'){const n=$('#ln').value.trim();if(!n)return;S.lecs.push({id:uid(),subj:S.subj,title:n,done:false,date:'',tp:[],mood:0})}
 else if(a==='ldone'){const x=S.lecs.find(x=>x.id===id);x.done=!x.done;x.date=x.done?(x.date||T0):x.date}
 else if(a==='mood'){const x=S.lecs.find(x=>x.id===id);x.mood=x.mood===+v?0:+v}
 else if(a==='ldel'){if(ask(b))return;S.lecs=S.lecs.filter(x=>x.id!==id)}
 else if(a==='tpadd'){const c=$('#tn').value.trim();if(c&&!tps().includes(c))tps().push(c)}
-else if(a==='tpdel')tps().splice(+v,1);
+else if(a==='tpdel'){if(ask(b))return;tps().splice(+v,1)}
 else if(a==='cadd'){const c=$('#cn').value.trim();if(c&&!S.causes.includes(c))S.causes.push(c)}
-else if(a==='cdel')S.causes.splice(+v,1);
+else if(a==='cdel'){if(ask(b))return;S.causes.splice(+v,1)}
 else if(a==='kadd'){const n=$('#kn').value.trim(),sv=$('#ks').value.trim();if(!n||!sv)return;S.mocks.push({id:uid(),subj:S.subj,name:n,date:$('#kd').value||T0,score:sv,max:$('#km').value.trim()||'100',avg:$('#ka').value.trim(),rank:$('#kr').value.trim(),total:$('#kt').value.trim(),wt:[...document.querySelectorAll('.mz:checked')].map(c=>c.value)});OPEN.delete('kadd')}
 else if(a==='kdel'){if(ask(b))return;S.mocks=S.mocks.filter(x=>x.id!==id)}
 else if(a==='exedit')editEx=true;
 else if(a==='exok')editEx=false;
+else if(a==='bkexp'){bkMsg='';if(!DL){bkMsg='このビューではファイル保存が使えません。下の「テキストで書き出し」を使ってください。'}else{DL.save({filename:'study-backup-'+T0+'.json',data:JSON.stringify(S)}).then(()=>{bkMsg='書き出しました';render()}).catch(e=>{bkMsg=e&&e.code==='declined'?'キャンセルしました':'保存できませんでした。テキストで書き出してください。';render()})}}
+else if(a==='bkshow'){bkTxt=JSON.stringify(S);bkMsg='テキストを全選択してコピーし、メモ等に保存してください。'}
+else if(a==='bkimp'){const o=parseBk($('#bk').value);bkMsg=o?'':'読み込めませんでした。内容を確認してください。';pend=o}
+else if(a==='bkok'){S=pend;pend=null;boot();bkMsg='読み込みました'}
+else if(a==='bkno'){pend=null;bkMsg=''}
 else if(a==='day')sd=v;
 else if(a==='rv')rv=v;
-else if(a==='nav'){if(rv==='y')cy+=+v;else{cm+=+v;if(cm<0){cm=11;cy--}if(cm>11){cm=0;cy++}sd=cy+'-'+p2(cm+1)+'-01'}}
-else if(a==='xadd'){const s=$('#xs').value,en=$('#xe').value;if(!s||!en)return;S.times.push({id:uid(),date:sd,subj:$('#xj').value,start:s,end:en})}
+else if(a==='nav'){if(rv==='y')yk=Math.max(0,yk-(+v));else{cm+=+v;if(cm<0){cm=11;cy--}if(cm>11){cm=0;cy++}sd=cy+'-'+p2(cm+1)+'-01'}}
+else if(a==='xadd'){const s=$('#xs').value,en=$('#xe').value;if(!s||!en)return;S.times.push({id:uid(),date:sd,subj:S.subj,start:s,end:en})}
 else if(a==='xdel'){if(ask(b))return;S.times=S.times.filter(x=>x.id!==id)}
 else if(a==='reset'){if(ask(b))return;const ex=S.exams;S=fresh();S.exams=ex;boot()}
 save();render()});
 document.addEventListener('change',e=>{const x=e.target,f=x.dataset.f;
+if(x.id==='imp'&&x.files&&x.files[0]){const r=new FileReader();r.onload=()=>{const o=parseBk(String(r.result));pend=o;bkMsg=o?'':'読み込めませんでした。書き出したファイルか確認してください。';render()};r.readAsText(x.files[0]);x.value='';return}
+if(x.dataset.e&&sh&&sh.ed){const a=sh.ed[x.dataset.e];if(x.type==='checkbox'){if(x.checked){if(!a.includes(x.value))a.push(x.value)}else{const i=a.indexOf(x.value);if(i>-1)a.splice(i,1)}}else{sh.ed[x.dataset.e]=x.value;if(x.dataset.e==='score'&&document.getElementById){const mm=document.getElementById('mist');if(mm)mm.style.display=x.value==='100'?'none':''}}return}
+if(x.id==='gl'){S.goals[T0.slice(0,7)+'|'+S.subj]=x.value.trim();save();render();return}
+if(x.id==='exp'){S.prev[S.subj]=x.value;save();return}
 if(x.id==='ex'){S.exams[S.subj]=x.value;save();render();return}
 if(!f)return;const o=x.dataset.t?(findTry(x.dataset.t)||{}).t:x.dataset.l?S.lecs.find(l=>l.id===x.dataset.l):x.dataset.p?(findProb(x.dataset.p)||{}).p:null;if(!o)return;
-if(x.type==='checkbox'){const a=o[f];if(x.checked){if(!a.includes(x.value))a.push(x.value)}else{const i=a.indexOf(x.value);if(i>-1)a.splice(i,1)}save();render()}
+if(x.type==='checkbox'){const a=o[f];if(x.checked){if(!a.includes(x.value))a.push(x.value)}else{const i=a.indexOf(x.value);if(i>-1)a.splice(i,1)}save();if(!x.dataset.p)render()}
 else{o[f]=x.value;save();if(x.dataset.l)render()}});
+document.addEventListener('input',e=>{const x=e.target;if(x.dataset.e&&sh&&sh.ed&&x.type!=='checkbox')sh.ed[x.dataset.e]=x.value});
 render();
 </script></body></html>
